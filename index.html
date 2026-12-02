@@ -1,0 +1,66 @@
+<html>
+	<head>
+		<title>Temperature Converter App</title>
+		<style>
+			*{
+				text-align:center;
+				font-size:50px;
+			}
+			body{
+				background-color:azure;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Temperature Converter</h1>
+
+		<form onsubmit="find()">
+			<input type="number"
+				step="0.01"
+				id="temperature"
+				placeholder="Enter Temperature"
+			/>
+			<br/><br/>
+			
+			<input type="submit"
+				value="D to F"
+			/>
+			<input type="submit"
+				value="F to D"
+			/>
+		</form>	
+		<h2 id="msg"></h2>
+
+		<script>
+			function find()
+			{
+				event.preventDefault();
+
+				let temperature=document.getElementById("temperature");
+				let msg=document.getElementById("msg");
+				let action=document.activeElement.value;
+
+				if(temperature.value==="")
+				{
+					alert("temperature should not be empty");
+					temperature.focus();
+					msg.textContent="";
+					return;
+				}
+				let t=parseFloat(temperature.value);
+				let r=0.0;
+
+				if(action==="D to F")
+				{
+					r=(t*1.8)+32;
+				}
+				else if(action==="F to D")
+				{
+					r=(t-32)/1.8;
+				}
+				let ans=t+" "+action+"= "+r.toFixed(2);
+				msg.textContent=ans;
+			}
+		</script>
+	</body>
+</html>
